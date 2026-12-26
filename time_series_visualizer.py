@@ -5,7 +5,11 @@ from pandas.plotting import register_matplotlib_converters
 register_matplotlib_converters()
 
 # Import data
-df = pd.read_csv('fcc-forum-pageviews.csv', parse_dates=['date'], index_col='date')
+df = pd.read_csv(
+    'fcc-forum-pageviews.csv',
+    parse_dates=['date'],
+    index_col='date'
+)
 
 # Clean data
 df = df[
@@ -45,9 +49,9 @@ def draw_bar_plot():
     plt.ylabel('Average Page Views')
 
     plt.legend(
-        ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-         'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-        title='Months'
+    ['January', 'February', 'March', 'April', 'May', 'June',
+     'July', 'August', 'September', 'October', 'November', 'December'],
+    title='Months'
     )
 
     # Save image and return fig (don't change this part)
@@ -71,6 +75,9 @@ def draw_box_plot():
     axes[0].set_title('Year-wise Box Plot (Trend)')
     axes[0].set_xlabel('Year')
     axes[0].set_ylabel('Page Views')
+
+    axes[0].set_ylim(0, 200000)
+    axes[0].set_yticks(range(0, 200001, 20000))
 
     sns.boxplot(data=df_box, x='month_num', y='value', ax=axes[1])
     axes[1].set_title('Month-wise Box Plot (Seasonality)')
